@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+:root {
+  --sand: #f3f7fb;
+  --charcoal: #122033;
+  --accent: #0f766e;
+  --accent-soft: #d8f5f1;
+  --mint: #d7e8ff;
+  --ink-soft: #1e2a3d;
+  --surface: rgba(255, 255, 255, 0.88);
+}
+
+@theme inline {
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-mint: var(--mint);
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-space-grotesk);
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 8%, #cbe8ff 0%, transparent 34%),
+    radial-gradient(circle at 88% 14%, #d5f4ef 0%, transparent 32%),
+    radial-gradient(circle at 50% 100%, #e7f0ff 0%, transparent 44%),
+    var(--sand);
+  color: var(--charcoal);
+  font-family: var(--font-manrope), sans-serif;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-space-grotesk), sans-serif;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.24);
+  border-radius: 12px;
+}
+
+::selection {
+  background: #cfeaff;
+  color: var(--charcoal);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.mesh-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.mesh-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 220px;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 0% 60%, rgba(14, 165, 233, 0.2), transparent 55%),
+    radial-gradient(circle at 100% 20%, rgba(15, 118, 110, 0.22), transparent 50%);
+}
+
+.surface-panel {
+  border: 1px solid rgba(35, 35, 32, 0.08);
+  background: var(--surface);
+  box-shadow: 0 16px 45px -30px rgba(20, 20, 18, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.62rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background-image: linear-gradient(120deg, #0f172a, #0f766e, #0284c7);
+  background-size: 200% 100%;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -16px rgba(2, 26, 48, 0.58);
+  animation: shimmer 1.4s linear infinite;
+}
+
+.cta-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  animation: none;
+  transform: none;
+}
+
+.ghost-button {
+  border: 1px solid rgba(18, 32, 51, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.875rem;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.ghost-button:hover {
+  background: #fff;
+  border-color: rgba(18, 32, 51, 0.3);
+}
+
+.field-control {
+  width: 100%;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(18, 32, 51, 0.16);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0.64rem 0.8rem;
+  color: var(--ink-soft);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field-control::placeholder {
+  color: rgba(34, 34, 32, 0.46);
+}
+
+.field-control:focus {
+  border-color: rgba(15, 118, 110, 0.62);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+
+.lift-hover {
+  transition: transform 200ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.lift-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(20, 20, 20, 0.16);
+  box-shadow: 0 22px 38px -28px rgba(20, 20, 18, 0.55);
+}
+
+.stagger-in > * {
+  animation: rise-in 360ms ease both;
+}
+
+.stagger-in > *:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.stagger-in > *:nth-child(3) {
+  animation-delay: 130ms;
+}
+
+.stagger-in > *:nth-child(4) {
+  animation-delay: 190ms;
+}
